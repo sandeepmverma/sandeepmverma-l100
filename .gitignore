@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Local secrets & environment files
+.env
+.env.local
+*.pem
+*.key
+
+# Local persistent session/memory databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Testing & linting caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Terraform state & local variable files
+deployment/terraform/.terraform/
+deployment/terraform/*.tfstate
+deployment/terraform/*.tfstate.*
+deployment/terraform/terraform.tfvars
+deployment/terraform/.terraform.lock.hcl
+
+# ADK local caches
+.adk/

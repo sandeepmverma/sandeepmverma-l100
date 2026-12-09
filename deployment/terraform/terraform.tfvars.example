@@ -1,0 +1,6 @@
+# Copy to `terraform.tfvars` (ignored by git) and fill in your GCP project details.
+project_id       = "your-gcp-project-id"
+region           = "us-central1"
+service_name     = "travel-planner-agent"
+enable_cloud_sql = true
+container_image  = ""

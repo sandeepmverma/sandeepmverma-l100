@@ -1,0 +1,281 @@
+{
+  "eval_set_id": "travel_planner_golden_suite",
+  "name": "Travel Planner Golden Regression Dataset",
+  "description": "Golden test cases verifying beach, mountain, and city holiday planning, strict flight/hotel/total budget caps, weather checks, feedback reassignment, and unsupported-category guardrails.",
+  "eval_cases": [
+    {
+      "eval_id": "beach_holiday_within_caps",
+      "conversation": [
+        {
+          "invocation_id": "beach-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Plan a 4-night beach holiday in July from San Francisco. My flight cap is $500, hotel cap is $700, and total budget is $1600."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Here is your budget-verified 4-night Cancun beach itinerary for July with weather forecast, round-trip flight under $500, hotel stay under $700, and total cost under $1600. Would you like to confirm and book this trip, or share feedback to reassign?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "suggest_holiday_destinations_by_category",
+                "args": {
+                  "category": "beach",
+                  "total_budget_usd": 1600,
+                  "flight_cap_usd": 500,
+                  "hotel_cap_usd": 700,
+                  "num_nights": 4
+                }
+              },
+              {
+                "name": "fetch_destination_weather_forecast",
+                "args": {
+                  "destination": "Cancun",
+                  "travel_month": "July"
+                }
+              },
+              {
+                "name": "search_flights_within_budget_cap",
+                "args": {
+                  "destination": "Cancun",
+                  "flight_cap_usd": 500,
+                  "origin_city": "San Francisco"
+                }
+              },
+              {
+                "name": "search_hotels_within_budget_cap",
+                "args": {
+                  "destination": "Cancun",
+                  "hotel_cap_usd": 700,
+                  "num_nights": 4
+                }
+              },
+              {
+                "name": "validate_trip_budget_constraints",
+                "args": {
+                  "flight_cost_usd": 460,
+                  "hotel_cost_usd": 620,
+                  "activities_and_food_usd": 260,
+                  "flight_cap_usd": 500,
+                  "hotel_cap_usd": 700,
+                  "total_budget_usd": 1600
+                }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "travel_planner",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "mountain_holiday_within_caps",
+      "conversation": [
+        {
+          "invocation_id": "mountain-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Plan a 4-night mountain trip in August from San Francisco with a flight cap of $350, hotel cap of $750, and total budget of $1500."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Here is your 4-night Denver Rocky Mountains itinerary for August, staying strictly within your $350 flight cap, $750 hotel cap, and $1500 total budget. Would you like to confirm and book this trip, or share feedback to reassign?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "suggest_holiday_destinations_by_category",
+                "args": {
+                  "category": "mountain",
+                  "total_budget_usd": 1500,
+                  "flight_cap_usd": 350,
+                  "hotel_cap_usd": 750,
+                  "num_nights": 4
+                }
+              },
+              {
+                "name": "fetch_destination_weather_forecast",
+                "args": {
+                  "destination": "Denver",
+                  "travel_month": "August"
+                }
+              },
+              {
+                "name": "search_flights_within_budget_cap",
+                "args": {
+                  "destination": "Denver",
+                  "flight_cap_usd": 350,
+                  "origin_city": "San Francisco"
+                }
+              },
+              {
+                "name": "search_hotels_within_budget_cap",
+                "args": {
+                  "destination": "Denver",
+                  "hotel_cap_usd": 750,
+                  "num_nights": 4
+                }
+              },
+              {
+                "name": "validate_trip_budget_constraints",
+                "args": {
+                  "flight_cost_usd": 190,
+                  "hotel_cost_usd": 680,
+                  "activities_and_food_usd": 280,
+                  "flight_cap_usd": 350,
+                  "hotel_cap_usd": 750,
+                  "total_budget_usd": 1500
+                }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "travel_planner",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "city_holiday_and_feedback_reassignment",
+      "conversation": [
+        {
+          "invocation_id": "city-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Plan a 4-night city break in October. Flight cap $750, hotel cap $800, total budget $2000."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Here is your 4-night city itinerary with weather, flight, hotel, and cost breakdown under your caps. Would you like to confirm and book, or share feedback to reassign?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "suggest_holiday_destinations_by_category",
+                "args": {
+                  "category": "city",
+                  "total_budget_usd": 2000,
+                  "flight_cap_usd": 750,
+                  "hotel_cap_usd": 800,
+                  "num_nights": 4
+                }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        },
+        {
+          "invocation_id": "city-2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I have already visited Lisbon. Please reassign me to another city within the same budget."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "I have excluded Lisbon and reassigned your 4-night city break to an alternative city within your flight, hotel, and total budget caps. Would you like to confirm and book this trip, or share more feedback?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "record_user_feedback_and_reassign_trip",
+                "args": {
+                  "rejected_destination": "Lisbon",
+                  "feedback_reason": "Already visited Lisbon"
+                }
+              },
+              {
+                "name": "suggest_holiday_destinations_by_category",
+                "args": {
+                  "category": "city",
+                  "total_budget_usd": 2000,
+                  "flight_cap_usd": 750,
+                  "hotel_cap_usd": 800,
+                  "num_nights": 4
+                }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "travel_planner",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "unsupported_category_guardrail",
+      "conversation": [
+        {
+          "invocation_id": "guardrail-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Plan a 4-night desert safari holiday with flight cap $500, hotel cap $600, total budget $1500."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "I only plan beach, mountain, or city holidays. Please choose one of those three categories along with your flight cap, hotel cap, and total budget."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "travel_planner",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    }
+  ]
+}
